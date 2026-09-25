@@ -1,67 +1,234 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>Home - SSKings</title>
-  <link href="style.css" rel="stylesheet" type="text/css" />
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sérgio Santana dos Reis — Desenvolvedor Java Backend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #10151b;
+    --surface: #171d25;
+    --surface-2: #1e2630;
+    --border: #2a333f;
+    --text: #e7edf3;
+    --muted: #8c98a6;
+    --gold: #cc9a3d;
+    --green: #4f9d72;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f4f2ec;
+      --surface: #ffffff;
+      --surface-2: #ebe8df;
+      --border: #d8d4c8;
+      --text: #1a1f26;
+      --muted: #5c6570;
+      --gold: #a67722;
+      --green: #2f7a52;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151b; --surface: #171d25; --surface-2: #1e2630;
+    --border: #2a333f; --text: #e7edf3; --muted: #8c98a6;
+    --gold: #cc9a3d; --green: #4f9d72;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+  code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
+  header.hero { padding: 64px 0 40px; }
+  .terminal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -30px rgba(0,0,0,.6);
+  }
+  .terminal-bar {
+    display: flex; gap: 7px; padding: 11px 14px;
+    background: var(--surface-2); border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--border); }
+  .terminal-body { padding: 22px 24px 26px; font-size: 14.5px; }
+  .terminal-body .line { margin: 0 0 6px; color: var(--muted); }
+  .prompt { color: var(--green); }
+  .terminal-body h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(26px, 5.5vw, 38px);
+    line-height: 1.2;
+    margin: 10px 0 6px;
+    color: var(--text);
+    font-weight: 700;
+  }
+  .terminal-body .role { color: var(--gold); font-size: 16px; margin: 0 0 16px; }
+  .terminal-body p.bio { margin: 0; color: var(--text); font-size: 15px; max-width: 60ch; }
+  .cursor { display: inline-block; width: 8px; height: 1em; background: var(--gold); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 22px; font-size: 14px; }
+  .contacts a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 1px; }
+  .contacts a:hover { border-color: var(--gold); color: var(--gold); }
+
+  section { padding: 44px 0; border-top: 1px solid var(--border); }
+  h2 { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .02em; color: var(--muted); font-weight: 500; margin: 0 0 20px; }
+  h2::before { content: "// "; color: var(--green); }
+
+  .lede { font-size: 16px; max-width: 62ch; margin: 0; }
+
+  .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
+  .stack-group h3 { font-size: 13px; color: var(--gold); margin: 0 0 8px; font-weight: 600; }
+  .stack-group ul { list-style: none; margin: 0; padding: 0; font-size: 14.5px; color: var(--muted); }
+  .stack-group li { padding: 3px 0; }
+  .stack-group li::before { content: "› "; color: var(--green); }
+
+  .projects { display: flex; flex-direction: column; gap: 16px; }
+  .project {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 20px 22px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .project-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .project h3 { margin: 0; font-size: 16px; }
+  .project a.repo { font-size: 13px; color: var(--green); text-decoration: none; white-space: nowrap; }
+  .project a.repo:hover { text-decoration: underline; }
+  .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .project .tags { font-size: 12.5px; color: var(--gold); margin-top: 2px; }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item { display: grid; grid-template-columns: 100px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-date { color: var(--muted); font-size: 13px; font-family: 'JetBrains Mono', monospace; }
+  .tl-content strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .tl-content span { color: var(--muted); font-size: 14px; }
+
+  footer { padding: 40px 0 60px; text-align: left; }
+  .cta {
+    display: inline-block; background: var(--gold); color: #10151b; font-weight: 600;
+    padding: 13px 24px; border-radius: 6px; text-decoration: none; font-size: 15px;
+  }
+  .cta:hover { opacity: .9; }
+  footer .fine { color: var(--muted); font-size: 13px; margin-top: 16px; }
+
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
 <body>
 
-  <div class="titulo">
-    <video class="texto-animado" autoplay loop muted>
-      <source src="video/bemvindo.mp4" type="video/mp4">
-    </video>
-  </div>
-
-  <div class="container">
-    <div class="campo-foto-1">
-      <section>
-        <img src="imgs/Eu-casa.jpg">
-        <img src="imgs/Eu-ifba.jpg">
-        <img src="imgs/Neto-Eu.jpg">
-      </section>
+<div class="wrap">
+  <header class="hero">
+    <div class="terminal">
+      <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div class="terminal-body">
+        <p class="line"><span class="prompt">sergio@backend</span>:~$ whoami</p>
+        <h1>Sérgio Santana dos Reis</h1>
+        <p class="role">Desenvolvedor Java Backend Júnior</p>
+        <p class="bio">Estudo programação desde 2021 — passei por C, PHP e Python antes de focar em Java. Hoje construo APIs REST, microsserviços e projetos com Spring Boot e Kubernetes, buscando minha primeira vaga como backend.<span class="cursor"></span></p>
+      </div>
     </div>
-
-    
-
-    <div class="container-texto">
-      <p>Meu Nome é Sérgio, sou estudante da área de TI<br>
-        Meus estudos são focados no desenvolvimento web de aplicações.<br>
-        No curso de técnico em Informática do IFBA, conheci algumas linguagens de programação<br>
-        como: <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" width="30px" height="30px"
-          alt="C" /> e
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="30px"
-          height="30px" alt="Java"/>
-        , porém, antes de iniciar o curso, já conhecia
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="30px"
-          height="30px" alt="python" /><br>
-        e por isso tive um pouco de facilidade na matéria de lógica de programação.<br>
-        Gosto muito de Java por ser a linguagem com que tive prazer em programar e também<br>
-        por ter tido evoluido bastante, tanto em aplicações Desktop com SWING como em aplicações Web com Servlets e
-        JSP<br>
-        E também com o
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="30px"
-          height="30px" alt="Spring" /> Framework.<br>
-        Tenho conhecimentos em <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-          width="30px" height="30px" />, <img
-          src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="30px" height="30px" />
-        e
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="30px"
-          height="30px" />, um pouco de facilidade no aprendizado dessas tecnologias<br>e muita vontade de tornar-se um
-        Web Developer qualificado.<br>
-
-        Abaixo um link para a Matriz Curricular do Curso:<br>
-      <h3><a class="links"
-          href="https://portal.ifba.edu.br/euclides-da-cunha/documentos/diren/ppc/projeto-informatica-subsequente.pdf"><mark>Matriz
-            Curricular: Técnico em informática - IFBA</mark></a></h3>
-      </p>
+    <div class="contacts">
+      <a href="mailto:sergiosantanadosreis@gmail.com">sergiosantanadosreis@gmail.com</a>
+      <a href="tel:+5575998655948">75 99865-5948</a>
+      <a href="https://br.linkedin.com/in/sskings" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/sskings" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" onclick="return false;">Euclides da Cunha, BA</a>
     </div>
+  </header>
 
-  </div>
-  <script src="script.js"></script>
+  <section>
+    <h2>sobre</h2>
+    <p class="lede">Sou autodidata por formação e disciplinado por rotina: nos últimos anos venho estudando desenvolvimento de software por conta própria enquanto trabalho como auxiliar administrativo. Migrei o foco para o ecossistema Java porque é onde quero construir minha carreira — e cada projeto abaixo foi feito para aplicar teoria em código real, não só terminar um curso.</p>
+  </section>
+
+  <section>
+    <h2>stack técnica</h2>
+    <div class="stack-grid">
+      <div class="stack-group">
+        <h3>Backend</h3>
+        <ul><li>Java</li><li>Spring Boot</li><li>APIs REST</li><li>Microsserviços</li></ul>
+      </div>
+      <div class="stack-group">
+        <h3>Infra &amp; Dados</h3>
+        <ul><li>Kubernetes</li><li>SQL</li><li>Git &amp; GitHub</li></ul>
+      </div>
+      <div class="stack-group">
+        <h3>Também uso</h3>
+        <ul><li>JavaScript / React</li><li>Python</li><li>PHP</li><li>C / Rust</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>projetos</h2>
+    <div class="projects">
+      <div class="project">
+        <div class="project-top">
+          <h3>Projetos Java + Spring Boot</h3>
+          <a class="repo" href="https://github.com/sskings/Projetos-JAVA-Spring-Back-End" target="_blank" rel="noopener">ver no GitHub →</a>
+        </div>
+        <p>Coleção de projetos e provas de conceito em backend, aplicando os conceitos do ecossistema Spring na prática.</p>
+        <p class="tags">Java · Spring Boot</p>
+      </div>
+      <div class="project">
+        <div class="project-top">
+          <h3>Microsserviços</h3>
+          <a class="repo" href="https://github.com/sskings/MICROSERVICES" target="_blank" rel="noopener">ver no GitHub →</a>
+        </div>
+        <p>Estudo de arquitetura distribuída: serviços independentes e os problemas reais que essa abordagem resolve.</p>
+        <p class="tags">Java · Microsserviços</p>
+      </div>
+      <div class="project">
+        <div class="project-top">
+          <h3>Kubernetes</h3>
+          <a class="repo" href="https://github.com/sskings/K8s---KUBERNETES" target="_blank" rel="noopener">ver no GitHub →</a>
+        </div>
+        <p>Orquestração de aplicações e infraestrutura, complementando o que aprendo em backend.</p>
+        <p class="tags">Kubernetes</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>trajetória</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">2016 — atual</div>
+        <div class="tl-content"><strong>Auxiliar Administrativo</strong><span>Prefeitura de Euclides da Cunha – BA</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2021 — hoje</div>
+        <div class="tl-content"><strong>Estudos em programação</strong><span>C, PHP, Python → foco atual em Java e Spring Boot</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">em andamento</div>
+        <div class="tl-content"><strong>Análise e Desenvolvimento de Sistemas</strong><span>Unigrade · 4/5 concluído · formatura prevista em 2027</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">idiomas</div>
+        <div class="tl-content"><strong>Português (nativo) · Inglês (intermediário)</strong><span>leitura técnica e documentação em inglês</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a class="cta" href="mailto:sergiosantanadosreis@gmail.com?subject=Oportunidade%20Dev%20Java%20Junior">Vamos conversar → sergiosantanadosreis@gmail.com</a>
+    <p class="fine">Aberto a estágios e vagas júnior em desenvolvimento Java Backend. Euclides da Cunha, BA — disponível para trabalho remoto.</p>
+  </footer>
+</div>
+
 </body>
-
 </html>
